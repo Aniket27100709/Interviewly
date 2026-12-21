@@ -4,15 +4,19 @@ import { useInterview } from '../hooks/useInterview';
 import { useNavigate } from 'react-router';
 
 const Home = () => {
-    const {loading,generateReport,reports}=useInterview();
+    const {loading,generateReport,reports,error}=useInterview();
     const [jobDescription,setJobDescription]=useState("");
     const [selfDescription,setSelfDescription]=useState("");
     const resumeInputRef=useRef();
    const navigate=useNavigate();
     const handleGenerateReport=async()=>{
         const resumeFile=resumeInputRef.current.files[0];
-        const data= await generateReport({jobDescription,selfDescription,resumeFile});
-        navigate(`/interview/${data._id}`)
+        try {
+            const data= await generateReport({jobDescription,selfDescription,resumeFile});
+            navigate(`/interview/${data._id}`)
+        } catch (requestError) {
+            console.error("Failed to generate interview report:", requestError)
+        }
     }
     return (
     <main className="home">
@@ -168,13 +172,14 @@ const Home = () => {
               </svg>
               Your information stays private and secure.
             </p>
-            <button onClick={handleGenerateReport} className="button button-primary generate-button" type="button">
-              Generate interview report
+            <button onClick={handleGenerateReport} className="button button-primary generate-button" type="button" disabled={loading}>
+              {loading ? "Generating report..." : "Generate interview report"}
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M4.25 10h11.5m-4.5-4.5 4.5 4.5-4.5 4.5" />
               </svg>
             </button>
           </footer>
+          {error && <p className="request-error" role="alert">{error}</p>}
         </section>
 
         <p className="home-footnote">

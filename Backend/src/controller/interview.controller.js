@@ -1,17 +1,32 @@
 const pdfParse=require("pdf-parse");
-const generateInterviewReport=require("../services/ai.service");
-const interviewModel=require("../models/interviewReport.model");
+const { generateInterviewReport }=require("../services/ai.service");
 const interviewReportModel = require("../models/interviewReport.model");
 
 /**
  * @description Controller to generate interview report based on user self description, resume and job description.
  */
 async function generateInterviewReportController(req,res){
-   const resumeContent=await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText();
    const {selfDescription,jobDescription}=req.body;
 
+   if (!jobDescription?.trim()) {
+      return res.status(400).json({
+         message: "Job description is required."
+      })
+   }
+
+   let resumeContent = "";
+   if (req.file) {
+      const parser = new pdfParse.PDFParse({ data: req.file.buffer });
+      try {
+         const parsedResume = await parser.getText();
+         resumeContent = parsedResume.text;
+      } finally {
+         await parser.destroy();
+      }
+   }
+
    const interviewReportByAi=await generateInterviewReport({
-    resume:resumeContent.text,
+    resume:resumeContent,
     selfDescription,
     jobDescription
    });

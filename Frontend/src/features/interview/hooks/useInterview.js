@@ -9,50 +9,60 @@ export const useInterview=()=>{
     if(!context){
         throw new Error("useInterview must be used within an InterviewProvider")
     }
-    const { loading, setLoading, report, setReport, reports, setReports } = context
+    const { loading, setLoading, report, setReport, reports, setReports, error, setError } = context
 
     const generateReport = async ({ jobDescription, selfDescription, resumeFile }) => {
         setLoading(true)
-        let response = null
+        setError(null)
         try {
-            response = await generateInterviewReport({ jobDescription, selfDescription, resumeFile })
+            const response = await generateInterviewReport({ jobDescription, selfDescription, resumeFile })
+            if (!response?.interviewReport) {
+                throw new Error(response?.message || "The server did not return an interview report.")
+            }
             setReport(response.interviewReport)
+            return response.interviewReport
         } catch (error) {
-            console.log(error)
+            setError(error.response?.data?.message || error.message || "Could not generate the interview report.")
+            throw error
         } finally {
             setLoading(false)
         }
-
-        return response.interviewReport
     }
 
     const getReportById = async (interviewId) => {
         setLoading(true)
-        let response = null
+        setError(null)
         try {
-            response = await getInterviewReportById(interviewId)
+            const response = await getInterviewReportByID(interviewId)
+            if (!response?.interviewReport) {
+                throw new Error(response?.message || "The server did not return an interview report.")
+            }
             setReport(response.interviewReport)
+            return response.interviewReport
         } catch (error) {
-            console.log(error)
+            setError(error.response?.data?.message || error.message || "Could not load the interview report.")
+            throw error
         } finally {
             setLoading(false)
         }
-        return response.interviewReport
     }
 
     const getReports = async () => {
         setLoading(true)
-        let response = null
+        setError(null)
         try {
-            response = await getAllInterviewReports()
+            const response = await getAllInterviewReports()
+            if (!Array.isArray(response?.interviewReports)) {
+                throw new Error(response?.message || "The server did not return the interview reports.")
+            }
             setReports(response.interviewReports)
+            return response.interviewReports
         } catch (error) {
-            console.log(error)
+            setError(error.response?.data?.message || error.message || "Could not load your interview reports.")
+            throw error
         } finally {
             setLoading(false)
         }
-
-        return response.interviewReports
     }
 
     const getResumePdf = async (interviewReportId) => {
@@ -76,11 +86,15 @@ export const useInterview=()=>{
 
     useEffect(() => {
         if (interviewId) {
-            getReportById(interviewId)
+            getReportById(interviewId).catch((requestError) => {
+                console.error("Could not load interview report:", requestError)
+            })
         } else {
-            getReports()
+            getReports().catch((requestError) => {
+                console.error("Could not load interview reports:", requestError)
+            })
         }
     }, [ interviewId ])
 
-    return { loading, report, reports, generateReport, getReportById, getReports, getResumePdf }   
+    return { loading, report, reports, error, generateReport, getReportById, getReports, getResumePdf }   
 }
