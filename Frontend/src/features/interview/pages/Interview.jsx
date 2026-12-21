@@ -109,7 +109,6 @@ const Interview = () => {
 
                 <div className='interview-divider' />
 
-                {/* ── Center Content ── */}
                 <main className='interview-content'>
                     {activeNav === 'technical' && (
                         <section>

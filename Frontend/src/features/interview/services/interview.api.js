@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api=axios.create({
-    baseURL:"http://localhost:3000",
+    baseURL:"https://interviewly-1-wqfy.onrender.com",
     withCredentials:true
 })
 
