@@ -118,4 +118,5 @@ async function generateResumePdf({ resume, selfDescription, jobDescription }) {
 
 }
 
+
 module.exports = { generateInterviewReport, generateResumePdf }
