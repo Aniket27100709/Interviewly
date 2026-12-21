@@ -1,0 +1,614 @@
+.home {
+  min-height: 100vh;
+  padding: 0 32px 38px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(86, 91, 220, 0.18), transparent 49%),
+    #101522;
+  color: #f3f5fb;
+  font-family: Inter, "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .home-shell {
+    width: min(100%, 1120px);
+    margin: 0 auto;
+  }
+
+  .home-header {
+    display: flex;
+    min-height: 82px;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .home-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #f7f8ff;
+    font-size: 1.05rem;
+    font-weight: 720;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid rgba(157, 151, 255, 0.35);
+    border-radius: 11px;
+    background: linear-gradient(145deg, rgba(113, 108, 237, 0.3), rgba(90, 85, 186, 0.1));
+
+    svg {
+      width: 20px;
+      stroke: #b8b5ff;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.6;
+    }
+  }
+
+  .header-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #a7aec0;
+    font-size: 0.78rem;
+    letter-spacing: 0.01em;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #75d9b3;
+    box-shadow: 0 0 12px rgba(117, 217, 179, 0.6);
+  }
+
+  .profile-button {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    background: #252b3a;
+    color: #e6e8f4;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 650;
+  }
+
+  .home-intro {
+    max-width: 700px;
+    margin: 59px auto 38px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    color: #aaa7ff;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.17em;
+  }
+
+  .eyebrow-line {
+    width: 20px;
+    height: 1px;
+    background: #8884f2;
+  }
+
+  .home-intro h1 {
+    margin: 0;
+    color: #f5f6fc;
+    font-size: clamp(2.2rem, 5vw, 3.25rem);
+    font-weight: 640;
+    letter-spacing: -0.055em;
+    line-height: 1.12;
+
+    span {
+      display: block;
+      color: #a8a4ff;
+    }
+  }
+
+  .intro-copy {
+    max-width: 530px;
+    margin: 17px auto 0;
+    color: #a3aabd;
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .interview-panel {
+    padding: 29px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(30, 37, 54, 0.96), rgba(23, 29, 43, 0.96));
+    box-shadow: 0 26px 80px rgba(0, 0, 0, 0.25), 0 2px 6px rgba(0, 0, 0, 0.14);
+  }
+
+  .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 23px;
+
+    h2 {
+      margin: 5px 0 0;
+      color: #f3f4fb;
+      font-size: 1.2rem;
+      font-weight: 630;
+      letter-spacing: -0.025em;
+    }
+  }
+
+  .panel-kicker {
+    color: #9793f0;
+    font-size: 0.63rem;
+    font-weight: 750;
+    letter-spacing: 0.16em;
+  }
+
+  .time-estimate {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #a6aec0;
+    font-size: 0.76rem;
+    white-space: nowrap;
+
+    svg {
+      width: 16px;
+      stroke: #9c9bed;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.4;
+    }
+  }
+
+  .interview-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    align-items: stretch;
+    gap: 17px;
+  }
+
+  .supporting-fields {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 17px;
+  }
+
+  .field-card {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    border-radius: 13px;
+    background: rgba(15, 20, 32, 0.46);
+  }
+
+  .field-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-bottom: 16px;
+
+    h3 {
+      margin: 1px 0 3px;
+      color: #edf0f8;
+      font-size: 0.91rem;
+      font-weight: 630;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      margin: 0;
+      color: #929caf;
+      font-size: 0.73rem;
+      line-height: 1.45;
+    }
+  }
+
+  .step-number {
+    display: inline-grid;
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    place-items: center;
+    border: 1px solid rgba(151, 146, 244, 0.21);
+    border-radius: 8px;
+    background: rgba(121, 115, 224, 0.12);
+    color: #aaa7ff;
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+
+  .field-tag {
+    margin: 4px 0 0 auto;
+    padding: 4px 8px;
+    border: 1px solid rgba(224, 157, 123, 0.2);
+    border-radius: 20px;
+    background: rgba(224, 157, 123, 0.08);
+    color: #e6b29a;
+    font-size: 0.61rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .optional-tag {
+    border-color: rgba(159, 170, 192, 0.18);
+    background: rgba(159, 170, 192, 0.07);
+    color: #9da8bb;
+  }
+
+  .home textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid rgba(180, 190, 211, 0.16);
+    border-radius: 9px;
+    outline: none;
+    background: rgba(11, 16, 27, 0.58);
+    color: #f2f4fb;
+    font: inherit;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    resize: vertical;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+
+    &::placeholder {
+      color: #737e93;
+    }
+
+    &:focus-visible {
+      border-color: rgba(151, 146, 244, 0.75);
+      box-shadow: 0 0 0 3px rgba(121, 115, 224, 0.13);
+    }
+  }
+
+  .job-card textarea {
+    min-height: 272px;
+    height: calc(100% - 93px);
+  }
+
+  .field-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin: 11px 0 0;
+    color: #8792a6;
+    font-size: 0.68rem;
+    line-height: 1.5;
+
+    svg {
+      width: 14px;
+      flex: 0 0 14px;
+      margin-top: 1px;
+      stroke: #8188bd;
+      stroke-linecap: round;
+      stroke-width: 1.4;
+    }
+  }
+
+  .resume-card {
+    padding-bottom: 15px;
+  }
+
+  .upload-area {
+    display: flex;
+    min-height: 132px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 13px;
+    border: 1px dashed rgba(159, 160, 212, 0.33);
+    border-radius: 9px;
+    background: rgba(116, 111, 201, 0.045);
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 150ms ease, background 150ms ease;
+
+    &:hover {
+      border-color: rgba(168, 164, 255, 0.68);
+      background: rgba(116, 111, 201, 0.09);
+    }
+  }
+
+  .upload-icon {
+    display: grid;
+    width: 31px;
+    height: 31px;
+    margin-bottom: 8px;
+    place-items: center;
+    border-radius: 9px;
+    background: rgba(148, 143, 239, 0.13);
+
+    svg {
+      width: 17px;
+      stroke: #b4b1ff;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.6;
+    }
+  }
+
+  .upload-title {
+    color: #e1e4f0;
+    font-size: 0.75rem;
+    font-weight: 620;
+  }
+
+  .upload-subtitle {
+    margin-top: 2px;
+    color: #8791a5;
+    font-size: 0.67rem;
+  }
+
+  .upload-format {
+    margin-top: 8px;
+    color: #727d92;
+    font-size: 0.57rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+
+    &:focus-visible + .upload-area {
+      outline: 2px solid #aaa7ff;
+      outline-offset: 3px;
+    }
+  }
+
+  .about-card textarea {
+    min-height: 93px;
+    height: calc(100% - 60px);
+  }
+
+  .panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .privacy-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #929caf;
+    font-size: 0.72rem;
+
+    svg {
+      width: 16px;
+      flex: 0 0 16px;
+      stroke: #88b9a8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.4;
+    }
+  }
+
+  .generate-button {
+    min-height: 45px;
+    gap: 13px;
+    padding: 0 17px;
+    border: 1px solid rgba(181, 176, 255, 0.32);
+    border-radius: 9px;
+    background: linear-gradient(135deg, #7771e8, #5c58c5);
+    box-shadow: 0 7px 20px rgba(85, 80, 194, 0.22);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 650;
+
+    &:hover {
+      background: linear-gradient(135deg, #8580f0, #6863d3);
+      box-shadow: 0 9px 24px rgba(85, 80, 194, 0.3);
+    }
+
+    svg {
+      width: 17px;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
+    }
+  }
+
+  .home-footnote {
+    margin: 19px 0 0;
+    color: #737e93;
+    font-size: 0.72rem;
+    text-align: center;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 760px) {
+  .home {
+    padding: 0 20px 28px;
+
+    .home-header {
+      min-height: 70px;
+    }
+
+    .home-intro {
+      margin: 46px auto 30px;
+    }
+
+    .interview-panel {
+      padding: 21px;
+    }
+
+    .interview-fields {
+      grid-template-columns: 1fr;
+    }
+
+    .supporting-fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto;
+    }
+
+    .job-card textarea {
+      min-height: 200px;
+      height: auto;
+    }
+
+    .about-card textarea {
+      min-height: 132px;
+      height: auto;
+    }
+  }
+}
+
+@media (max-width: 540px) {
+  .home {
+    padding: 0 14px 24px;
+
+    .home-header {
+      min-height: 64px;
+    }
+
+    .home-brand {
+      font-size: 0.96rem;
+    }
+
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+    }
+
+    .header-note {
+      display: none;
+    }
+
+    .home-intro {
+      margin: 39px auto 26px;
+    }
+
+    .home-intro h1 {
+      font-size: clamp(2rem, 10vw, 2.65rem);
+    }
+
+    .intro-copy {
+      font-size: 0.88rem;
+    }
+
+    .interview-panel {
+      padding: 17px 14px;
+      border-radius: 14px;
+    }
+
+    .panel-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .panel-heading h2 {
+      font-size: 1.1rem;
+    }
+
+    .supporting-fields {
+      grid-template-columns: 1fr;
+    }
+
+    .field-card {
+      padding: 16px 13px;
+    }
+
+    .resume-card {
+      padding-bottom: 13px;
+    }
+
+    .panel-footer {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .generate-button {
+      width: 100%;
+    }
+
+    .home-footnote {
+      line-height: 1.5;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home {
+    .home textarea,
+    .upload-area {
+      transition: none;
+    }
+  }
+}
+// .recent-reports{
+//     display: flex;
+//     flex-direction: column;
+//     gap: 0.75rem;
+//     width: 100%;
+//     max-width: 900px;
+
+//     .reports-list{
+//         display: flex;
+//         gap: 0.75rem;
+//         flex-wrap: wrap;
+
+//         .report-item{
+//             background-color: $bg-card;
+//             border: 1px solid $border-color;
+//             border-radius: 0.5rem;
+//             padding: 1rem;
+//             flex: 1;
+//             display: flex;
+//             flex-direction: column;
+//             gap: 0.5rem;
+//             cursor: pointer;
+//             flex-shrink: 0;
+
+//             .match-score {
+//                 font-size: 0.8rem;
+//                 font-weight: 600;
+//                 color: $accent;
+//                 align-items: flex-start;
+//             }
+//         }
+//     }
+// }
