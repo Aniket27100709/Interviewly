@@ -1,10 +1,4 @@
-import axios from "axios";
-
-const api=axios.create({
-    baseURL:"https://interviewly-1-wqfy.onrender.com",
-    withCredentials:true
-})
-
+import api from "../../../api";
 
 /**
  * @description Service to generate interview report based on user self description, resume and job description.
