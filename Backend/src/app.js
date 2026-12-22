@@ -14,6 +14,10 @@ app.use(cors({
     credentials: true
 }));
 
+app.get('/', (req, res) => {
+    res.status(200).json({ message: 'Interviewly API is running' });
+});
+
 // require all the routes here
 const authRouter = require('./routes/app.routes');
 const interviewRouter=require('./routes/interview.routes')
