@@ -6,6 +6,7 @@ app.use(express.json());
 app.use(cookieParser());
 const allowedOrigins = [
     'http://localhost:5173',
+    'https://interviewly-2.onrender.com',
     process.env.FRONTEND_URL
 ].filter(Boolean);
 
